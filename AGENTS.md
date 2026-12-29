@@ -153,8 +153,10 @@ Set up like the other Tetrak repositories; `CONTRIBUTING.md` has the table.
   Dockerfile/compose configuration), the shared-template drift check, and the
   PR-title check. All are required by the `main` ruleset; `main` takes nothing
   by direct push except the `scattercode-release` App's release commit.
-- **`.trivyignore` and the gosu skip** in `security.yml` record accepted
-  findings with their reasons. Add to them only with a reason and a date.
+- **`.trivyignore`, `.trivyignore.mariadb` and the gosu skip** in
+  `security.yml` record accepted findings with their reasons. Add to them only
+  with a reason and a date. `.trivyignore.mariadb` is for the official database
+  image alone, and its entries expire (`exp:`), so each returns for review.
 - **The image upgrades Debian's packages at build time**, because the official
   PHP image lags Debian's security fixes. Omeka and PHP stay pinned.
 - **Releases are automated** from the commit types: git-cliff prepends to

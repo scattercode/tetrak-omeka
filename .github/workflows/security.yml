@@ -35,12 +35,17 @@ jobs:
       # and its Go standard library CVEs (crypto/tls, net/http and the like)
       # are in code it never runs -- the gosu maintainers document this. The
       # image's own Ubuntu packages are still scanned. Reviewed 2026-10-03.
+      #
+      # The image is the official one, used as published, so a fix Ubuntu has
+      # released reaches it only when MariaDB rebuild it. .trivyignore.mariadb
+      # holds what is accepted in the meantime, each entry with an expiry date.
       - name: Scan the database image
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: mariadb:11.4
           skip-files: usr/local/bin/gosu
+          trivyignores: .trivyignore.mariadb
           format: table
           exit-code: "1"
           ignore-unfixed: true
