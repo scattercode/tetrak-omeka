@@ -1,0 +1,14 @@
+# Findings accepted in the official mariadb:11.4 image, which this repository
+# uses as published and does not build. Read only by the "Scan the database
+# image" step in security.yml. Every entry carries an expiry date, so it comes
+# back for review by itself.
+
+# CVE-2026-150246: local privilege escalation in shadow-utils (the login and
+# passwd packages) through AccountsService. Ubuntu fixed it in
+# 1:4.13+dfsg1-4ubuntu3.4, but the newest mariadb:11.4 (built 16 December
+# 2026) still ships 3.2, and only a rebuild upstream can change that. The
+# flaw needs a local user and AccountsService, a desktop service the image
+# does not contain; the database container runs mariadbd and nothing else.
+# Delete this entry as soon as the weekly scan passes without it.
+# Reviewed 2026-12-29.
+CVE-2026-150246 exp:2027-02-01
